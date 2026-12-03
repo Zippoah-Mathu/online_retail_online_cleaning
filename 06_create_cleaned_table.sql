@@ -3,7 +3,7 @@
 -- It deliberately retains returns, cancelled transactions, unusual prices,
 -- and missing customer IDs/descriptions for transparent business analysis.
 
-CREATE OR REPLACE TABLE `YOUR_PROJECT_ID.online_retail.retail_cleaned` AS
+CREATE OR REPLACE TABLE `gen-lang-client-0792826497.online_retail.retail_cleaned` AS
 WITH standardized AS (
   SELECT
     NULLIF(TRIM(CAST(Invoice AS STRING)), '') AS Invoice,
@@ -21,7 +21,7 @@ WITH standardized AS (
       ELSE NULLIF(TRIM(CAST(`Customer ID` AS STRING)), '')
     END AS Customer_ID,
     NULLIF(TRIM(CAST(Country AS STRING)), '') AS Country
-  FROM `YOUR_PROJECT_ID.online_retail.retail_raw`
+  FROM `gen-lang-client-0792826497.online_retail.retail_raw`
 ),
 deduplicated AS (
   SELECT DISTINCT * FROM standardized
