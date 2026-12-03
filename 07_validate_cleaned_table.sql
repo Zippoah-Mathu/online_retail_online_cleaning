@@ -1,6 +1,6 @@
 -- Validate the cleaned output.
 SELECT COUNT(*) AS cleaned_record_count
-FROM `YOUR_PROJECT_ID.online_retail.retail_cleaned`;
+FROM `gen-lang-client-0792826497.online_retail.retail_cleaned`;
 
 SELECT
   COUNT(*) AS total_records,
@@ -12,18 +12,18 @@ SELECT
   COUNTIF(Price IS NULL) AS missing_price,
   COUNTIF(Customer_ID IS NULL) AS missing_customer_id,
   COUNTIF(Country IS NULL) AS missing_country
-FROM `YOUR_PROJECT_ID.online_retail.retail_cleaned`;
+FROM `gen-lang-client-0792826497.online_retail.retail_cleaned`;
 
 SELECT
   COUNT(*) - COUNT(DISTINCT TO_JSON_STRING(t)) AS remaining_exact_duplicates
-FROM `YOUR_PROJECT_ID.online_retail.retail_cleaned` AS t;
+FROM `gen-lang-client-0792826497.online_retail.retail_cleaned` AS t;
 
 SELECT transaction_status, COUNT(*) AS records
-FROM `YOUR_PROJECT_ID.online_retail.retail_cleaned`
+FROM `gen-lang-client-0792826497.online_retail.retail_cleaned`
 GROUP BY transaction_status
 ORDER BY records DESC;
 
 SELECT price_status, COUNT(*) AS records
-FROM `YOUR_PROJECT_ID.online_retail.retail_cleaned`
+FROM `gen-lang-client-0792826497.online_retail.retail_cleaned`
 GROUP BY price_status
 ORDER BY records DESC;
